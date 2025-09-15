@@ -1,12 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { PetSearch } from './components/pet-search/pet-search';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [PetSearch],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('fawry-angular-task');
 }

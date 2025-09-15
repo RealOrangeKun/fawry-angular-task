@@ -1,0 +1,74 @@
+<div class="container mt-4">
+  <!-- Search Bar -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-8">
+      <div class="search-container d-flex gap-2">
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          placeholder="input text"
+          [value]="searchTerm()"
+          (input)="onSearchTermChange($event)"
+          (keyup.enter)="onSearch()"
+        >
+        <button
+          class="btn btn-primary btn-lg px-4"
+          type="button"
+          (click)="onSearch()"
+          [disabled]="isLoading()"
+        >
+          Search
+        </button>
+        <button
+          class="btn btn-danger btn-lg px-4"
+          type="button"
+          (click)="clear()"
+          [disabled]="isLoading()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  @if (isLoading()) {
+    <div class="row justify-content-center">
+      <div class="col-12 text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Results Container -->
+  @if (pets().length > 0 && !isLoading()) {
+    <div class="results-container">
+      <div class="row">
+        @for (pet of pets(); track pet.name) {
+          <div class="col-md-4 mb-4">
+            <div class="card h-100 pet-card hover-shadow">
+              <img [src]="pet.image" [alt]="pet.name" class="card-img-top pet-image">
+              <div class="card-body">
+                <h5 class="card-title">{{ pet.name }}</h5>
+                <p class="card-text">
+                  <small class="text-muted">{{ pet.type }} • {{ pet.age }} years old</small>
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- No Results Message -->
+  @if (isNoResults()) {
+    <div class="row justify-content-center">
+      <div class="col-12 text-center">
+        <p class="text-muted">No pets found matching "{{ searchTerm() }}"</p>
+      </div>
+    </div>
+  }
+</div>
